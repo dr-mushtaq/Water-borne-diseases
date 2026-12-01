@@ -4,6 +4,9 @@
 
 The **Hospital-Connected Disease Surveillance and Early-Warning Platform** is a proposed AI-powered public health system designed to connect **hospitals, diagnostic laboratories, and district health departments**.
 
+ ## If you found this helpful, Please Start it to help other discover these tutorials ⭐
+
+
 Hospitals will **upload patient and laboratory records or automatically synchronize data** through approved integrations. The platform will use **Machine Learning (ML), geographic analysis, and surveillance rules** to monitor **malaria and typhoid**, forecast case trends, identify potential hotspots, and generate alerts for **district health officers**.
 
 The platform aims to help health teams identify unusual increases in reported cases, investigate affected areas, and prioritize response resources.
