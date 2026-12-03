@@ -70,7 +70,7 @@ GENDER,NO_OF_ADMISSION,DISTRICT,TEHSIL,REPORT_VERIFIED,CPT_ID,RESULT_VALUE,
 CPT_ID,SECTION_NO,RESULT_TEXT
 ```
 
-## Finding  — data quality defects, item by item
+## Finding 1  — data quality defects, item by item
 
 | # | Defect | Evidence | Fix (see §6.4) |
 |---|---|---|---|
@@ -87,6 +87,21 @@ CPT_ID,SECTION_NO,RESULT_TEXT
 | D11 | `GENDER` includes `"Neuter"` | Data-entry artefact | Map to `unknown`; do not silently drop |
 | D12 | Result encoding inconsistent | Malaria `Positive`/`Negative`; typhoid `POSITIVE`/`NEGATIVE` | Normalise case; map to a `result_code` enum |
 | D13 | Date range disputed | README says 2017–2020; rows observed into 2021 | Derive the true range from data, not documentation |
+
+## Finding 2 — what is missing entirely
+
+These gaps constrain what the project can honestly claim. Each has a documented workaround.
+
+| Missing | Why it matters | Workaround |
+|---|---|---|
+| **Population denominators** | Cannot compute incidence rate; raw counts confound outbreaks with testing-volume changes | Monitor **test positivity** alongside counts; require *both* to move before signalling. Pull district populations from [PBS](https://www.pbs.gov.pk/) census tables as a stretch goal |
+| **A second facility** | Single-site data cannot detect a district-wide signal that bypasses this hospital | Design the schema multi-facility from day one; populate extra facilities with the synthetic generator (§6.5) |
+| **Labelled outbreak periods** | **You cannot evaluate a detector without ground truth** | Simulation-based evaluation: inject known outbreaks into synthetic baselines (§7.4). This is non-negotiable |
+| **Water-source / WASH data** | The repo is titled "water-borne" but holds no water-quality data | Either drop the water framing, or add a manual water-sample entry module as Variant D's stretch goal |
+| **Sub-tehsil geography (UC, GPS)** | Spatial clustering at district level is coarse — KP has ~35 districts | Run space-time scan at tehsil level; state the resolution limit plainly |
+| **Lab method / test type** | Malaria RDT vs microscopy vs PCR have different sensitivity | Record `test_method` in the canonical schema; mark historical rows `unknown` |
+| **Outcome, severity, admission status** | Cannot measure clinical burden | Out of scope; keep the column, leave it null |
+| **Data dictionary** | `readme` files in the repo are empty (1 byte) | §6.2 of this document *is* the data dictionary |
 
 ## 🤝 Contributing
 
