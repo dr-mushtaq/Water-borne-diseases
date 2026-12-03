@@ -70,6 +70,23 @@ GENDER,NO_OF_ADMISSION,DISTRICT,TEHSIL,REPORT_VERIFIED,CPT_ID,RESULT_VALUE,
 CPT_ID,SECTION_NO,RESULT_TEXT
 ```
 
+## Finding  — data quality defects, item by item
+
+| # | Defect | Evidence | Fix (see §6.4) |
+|---|---|---|---|
+| D1 | Direct identifiers present | `PATIENT_NAME`, `NIC_NEW`, `MRNO` | Drop; hash `MRNO` to a facility-salted pseudonym |
+| D2 | Duplicate column names | `CPT_ID` ×2, `SECTION_NO` ×2 | Rename on ingest (`cpt_id_primary`, `cpt_id_secondary`) |
+| D3 | `AGE` is free text | `"34 Year(s)"`, `"5 Year(s)"` | Regex parse → integer years + unit; months/days exist in paediatrics |
+| D4 | No clean date column | `REPORT_VERIFIED` = `"11/12/2020 10:46:53 A11P11"` — timestamp with a lab-station code appended | Strip suffix, parse, **resolve the `MM/DD` vs `DD/MM` ambiguity explicitly** |
+| D5 | Missing dates | 796 null in malaria, 1,287 in typhoid | Exclude from time series; report exclusion rate |
+| D6 | `NIC_NEW` stored as float | `1.310163e+12` — precision already lost | Irrelevant after D1; evidence the file passed through Excel |
+| D7 | Geography is free text | `"havelia"` vs `"Havelian"`; `"Batgram"` vs `"Batagram"` | Controlled vocabulary + fuzzy match to a district/tehsil reference table |
+| D8 | Mostly-empty columns | `FATHER_NAME`, `HUSBAND_NAME`, `NIC_NEW`, `REFERRED_FROM` | Drop |
+| D9 | Rows are tests, not patients | Repeat tests share `MRNO` | Define case definition; de-duplicate within an episode window (e.g. 28 days) |
+| D10 | Near-duplicate rows | Same `SECTION_NO`, differing only by timestamp | Deterministic dedupe key |
+| D11 | `GENDER` includes `"Neuter"` | Data-entry artefact | Map to `unknown`; do not silently drop |
+| D12 | Result encoding inconsistent | Malaria `Positive`/`Negative`; typhoid `POSITIVE`/`NEGATIVE` | Normalise case; map to a `result_code` enum |
+| D13 | Date range disputed | README says 2017–2020; rows observed into 2021 | Derive the true range from data, not documentation |
 
 ## 🤝 Contributing
 
