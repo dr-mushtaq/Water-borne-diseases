@@ -38,6 +38,18 @@ We will hold an online interactive session every **Thursday** via **Google Meet*
 | **Platform** | Google Meet |
 | **Meeting Link** | [Join Google Meet](https://meet.google.com/pne-kegy-ccv?authuser=1&hl=en) |
 
+### What exists
+
+| Asset | Reality |
+|---|---|
+| `Datasets/Malyria_2-21-2021.csv` | ~4.4 MB, **22,916 rows × 19 columns**. Lab test records. |
+| `Datasets/Typhoid_2-21-2021.csv` | **68,624 rows × 19 columns**, identical schema. Too large to fetch over plain HTTP in one request. |
+| 5 Jupyter notebooks (Colab exports) | Cleaning + EDA; one trains Random Forest / ExtraTrees. |
+| `Dashboard/app.py`, `Dashboard/Model.py` | Flask + MySQL prototype. **Does not run as written.** |
+| `Diagram/` | 18 PNG/JPG confusion matrices and ROC curves for five classifiers. |
+| `Final Paper/`, `Student Proposal/` | Prior write-ups (`.docx`, `.pdf`, `.gdoc`). |
+| `Implementation/`, `Statistical ResultS/` | **Empty** — only a placeholder `readme`. |
+
 **Topic/Agenda:**
 The session will focus on discussing questions and queries related to the project **"Disease Surveillance and Early-Warning Platform – Early Warnings."**
 Please prepare your questions in advance of each session. Ensure that all questions are relevant to the project so they can be discussed effectively during the session.
