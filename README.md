@@ -50,6 +50,25 @@ If you have any questions or concerns, please contact us at:
 
 We look forward to your active participation.
 
+##  Problem statement
+
+Malaria and typhoid remain endemic across much of Pakistan, with sharp seasonal peaks and localised
+outbreaks. Laboratory confirmation happens at hospitals; the information that an outbreak is beginning is
+therefore *already in hospital systems*, days to weeks before it reaches district health departments through
+paper-based reporting.
+
+Current reporting is retrospective, manual, weekly-at-best, and aggregated so heavily that early signals are
+smoothed away. By the time a district health officer sees a trend, the outbreak is established.
+
+**The gap:** no automated path from hospital laboratory result → cleaned, standardised surveillance record →
+statistical baseline comparison → reviewed alert to the officer who can act.
+
+**What this project builds:** that path, end to end, at a scale a student team can deliver and defend.
+
+**Success means:** given a weekly stream of lab-confirmed cases, the platform detects a simulated outbreak
+with ≥80% probability of detection at ≤1 false alarm per district per year, within 2 weeks of onset, and
+surfaces it to a district officer with enough context to act.
+
 ## What exists
 
 | Asset | Reality |
