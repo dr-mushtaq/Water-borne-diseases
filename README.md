@@ -62,6 +62,14 @@ We look forward to your active participation.
 | `Final Paper/`, `Student Proposal/` | Prior write-ups (`.docx`, `.pdf`, `.gdoc`). |
 | `Implementation/`, `Statistical ResultS/` | **Empty** — only a placeholder `readme`. |
 
+Raw column header (verbatim, 19 fields, first one unnamed):
+
+```text
+,SECTION_NO,MRNO,PATIENT_NAME,FATHER_NAME,HUSBAND_NAME,NIC_NEW,REFERRED_FROM,AGE,
+GENDER,NO_OF_ADMISSION,DISTRICT,TEHSIL,REPORT_VERIFIED,CPT_ID,RESULT_VALUE,
+CPT_ID,SECTION_NO,RESULT_TEXT
+```
+
 
 ## 🤝 Contributing
 
