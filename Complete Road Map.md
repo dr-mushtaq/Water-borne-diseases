@@ -58,7 +58,7 @@ Build an end-to-end application that helps users and public-health teams:
 - MVP feature list
 - UX wireframes
 
----
+**Resources**
 
 ## 4. Data Collection and Preprocessing
 
