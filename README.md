@@ -28,6 +28,7 @@ The platform aims to help health teams identify unusual increases in reported ca
 - Agree on case definitions, reporting frequency, alert ownership, and authorized data use.
 - Prepare synthetic data for the initial prototype.
 - Template for Documentation [Data Requirements](https://erik1g.github.io/study-manager/admin/installation) with participating hospitals.
+- Complete Road Map[Complete Road Map](https://github.com/dr-mushtaq/Water-borne-diseases/blob/main/Complete%20Road%20Map.md).
 ---
 ### **Dear Students,**
 We will hold an online interactive session every **Thursday** via **Google Meet**, according to the following schedule:
